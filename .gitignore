@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.wrangler/
+.worker-cage*/
+.dev.vars*
+.env*
+coverage/
+*.tgz
+.DS_Store

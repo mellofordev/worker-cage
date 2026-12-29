@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../node_modules/wrangler/config-schema.json",
+  "name": "cage-services",
+  "main": "index.ts",
+  "compatibility_date": "2026-06-27",
+  "assets": {
+    "directory": "public",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [{ "binding": "CACHE", "id": "services-cache" }],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "services-db" },
+    { "binding": "ARCHIVE", "database_name": "services-archive", "migrations_dir": "none" }
+  ],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "services-files" }],
+  "send_email": [{ "name": "EMAIL" }],
+  "ai": { "binding": "AI" },
+  "queues": {
+    "producers": [
+      { "binding": "JOBS", "queue": "jobs" },
+      { "binding": "ORPHANS", "queue": "orphans" },
+      { "binding": "EXTERNAL", "queue": "external" }
+    ],
+    "consumers": [
+      { "queue": "jobs", "max_retries": 1, "dead_letter_queue": "dead" },
+      { "queue": "orphans", "max_retries": 1 },
+      { "queue": "dead" }
+    ]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "Room" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+}

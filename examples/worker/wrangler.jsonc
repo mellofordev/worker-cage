@@ -1,0 +1,17 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "cage-playground",
+  "main": "index.ts",
+  "compatibility_date": "2026-06-27",
+  "kv_namespaces": [{ "binding": "CACHE", "id": "playground-cache" }],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "playground-files" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "playground-db" }],
+  "queues": {
+    "producers": [{ "binding": "EVENTS", "queue": "orders" }],
+    "consumers": [{ "queue": "orders", "max_batch_size": 1, "max_retries": 1 }]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "COUNTERS", "class_name": "Counter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }]
+}

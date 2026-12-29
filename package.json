@@ -3,6 +3,10 @@
   "version": "0.3.0",
   "description": "Test Cloudflare Workers against simulated plan limits and estimate costs locally.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mellofordev/worker-cage.git"
+  },
   "keywords": [
     "cloudflare",
     "workers",
@@ -13,7 +17,7 @@
   ],
   "type": "module",
   "bin": {
-    "worker-cage": "./dist/cli.js"
+    "worker-cage": "dist/cli.js"
   },
   "exports": {
     "./vite": {

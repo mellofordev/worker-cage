@@ -1,6 +1,57 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.4.5/schema.json",
-  "formatter": { "indentStyle": "space", "lineWidth": 100 },
-  "files": { "includes": ["**", "!!**/.wrangler", "!!**/dist"] },
-  "linter": { "rules": { "recommended": true } }
+  "formatter": {
+    "indentStyle": "space",
+    "lineWidth": 100
+  },
+  "files": {
+    "includes": ["**", "!!**/.wrangler", "!!**/dist"]
+  },
+  "linter": {
+    "rules": {
+      "recommended": true
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/src/core/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["../node/**", "../worker/**"],
+                    "message": "Both Node and the Worker use src/core, so it cannot depend on either."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/src/worker/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["../node/**"],
+                    "message": "src/worker runs inside the user's Worker, where Node code is unavailable. Share code through src/core."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,4 +1,4 @@
-import type { Meter } from "../meter.ts";
+import type { Meter } from "../core/meter.ts";
 import type { Env } from "./bindings.ts";
 
 type ObjectClass = new (ctx: DurableObjectState, env: unknown) => DurableObject;

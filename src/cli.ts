@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-import { dev } from "./dev.ts";
-import { describeError } from "./errors.ts";
-import { emptySnapshot } from "./meter.ts";
-import { observe } from "./observe.ts";
-import { type Options, options } from "./options.ts";
-import { metrics } from "./plans.ts";
-import { printReport, report } from "./report.ts";
-import { failures, runTest } from "./scenario.ts";
-import { startWorker } from "./session.ts";
+import { emptySnapshot } from "./core/meter.ts";
+import { metrics } from "./core/plans.ts";
+import { dev } from "./node/dev.ts";
+import { describeError } from "./node/errors.ts";
+import { observe } from "./node/observe.ts";
+import { type Options, options } from "./node/options.ts";
+import { printReport, report } from "./node/report.ts";
+import { failures, runTest } from "./node/scenario.ts";
+import { startWorker } from "./node/session.ts";
 
 const help = `Worker Cage — local Cloudflare Worker limits and cost estimates
 

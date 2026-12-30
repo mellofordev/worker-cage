@@ -1,5 +1,5 @@
-import { emptySnapshot } from "./meter.ts";
-import type { Metric } from "./plans.ts";
+import { emptySnapshot } from "../core/meter.ts";
+import type { Metric } from "../core/plans.ts";
 
 // The Cloudflare Vite plugin loads modules through its own object and requests.
 const viteRunnerObject = "singleton";

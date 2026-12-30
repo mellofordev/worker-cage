@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import type { Settings } from "../src/plans.ts";
-import type { Session } from "../src/session.ts";
+import type { Settings } from "../src/core/plans.ts";
+import type { Session } from "../src/node/session.ts";
 import { call, servicesConfig, session, settled, timeout } from "./helpers.ts";
 
 function services(

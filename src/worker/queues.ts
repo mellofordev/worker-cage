@@ -1,5 +1,5 @@
-import type { Meter } from "../meter.ts";
-import type { Consumer } from "../resources.ts";
+import type { Meter } from "../core/meter.ts";
+import type { Consumer } from "../core/resources.ts";
 import type { Invocation } from "./invocation.ts";
 
 const metadataBytes = 100;

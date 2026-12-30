@@ -1,5 +1,5 @@
-import { type Meter, QuotaError } from "../meter.ts";
-import type { Resources } from "../resources.ts";
+import { type Meter, QuotaError } from "../core/meter.ts";
+import type { Resources } from "../core/resources.ts";
 import type { Invocation } from "./invocation.ts";
 import { producer } from "./queues.ts";
 

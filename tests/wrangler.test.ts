@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { dirname } from "node:path";
-import { observe } from "../src/observe.ts";
-import type { Settings } from "../src/plans.ts";
-import { report } from "../src/report.ts";
+import type { Settings } from "../src/core/plans.ts";
+import { observe } from "../src/node/observe.ts";
+import { report } from "../src/node/report.ts";
 import {
   exampleConfig,
   plainServer,

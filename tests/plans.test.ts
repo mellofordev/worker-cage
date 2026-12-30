@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { emptySnapshot, Meter, QuotaError } from "../src/meter.ts";
-import { estimate, type Settings } from "../src/plans.ts";
-import { project } from "../src/projection.ts";
-import { report } from "../src/report.ts";
+import { emptySnapshot, Meter, QuotaError } from "../src/core/meter.ts";
+import { estimate, type Settings } from "../src/core/plans.ts";
+import { project } from "../src/core/projection.ts";
+import { report } from "../src/node/report.ts";
 
 const free: Settings = { plan: "free", used: {}, limits: {} };
 const paid: Settings = { ...free, plan: "paid" };

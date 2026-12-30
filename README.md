@@ -111,7 +111,7 @@ Projections scale the whole sample, including one-time setup such as creating an
 
 Service bindings, Hyperdrive, containers and custom builds are not supported by `dev` and `test`.
 
-Prices are a snapshot from 29 December 2026 in [src/plans.ts](src/plans.ts). R2 storage uses the rate for subscriptions started from 1 January 2027. Treat costs as estimates.
+Prices are a snapshot from 29 December 2026 in [src/core/plans.ts](src/core/plans.ts). R2 storage uses the rate for subscriptions started from 1 January 2027. Treat costs as estimates.
 
 `dev` and `test` block global `fetch` unless you pass `--allow-outbound`, but they are not a sandbox. Only run code you trust.
 

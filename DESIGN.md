@@ -29,13 +29,13 @@ flowchart TB
     METER -. Usage snapshots .-> REPORT["CLI report<br/>Test assertions and exit code"]
 ```
 
-The [session launcher](src/session.ts) generates two modules. `entry.ts` imports `setup.ts` before the application so that even a top-level client such as `const db = drizzle(env.DB)` receives a metered binding.
+The [session launcher](src/node/session.ts) generates two modules. `entry.ts` imports `setup.ts` before the application so that even a top-level client such as `const db = drizzle(env.DB)` receives a metered binding.
 
 The entry also passes metered bindings to each handler and subclasses each Durable Object. Vite hands every consumer its own copy of `env`, so changing one shared object is not enough. The subclass is also where rows, storage, alarms and WebSocket messages are counted.
 
 ## How the Vite adapter runs a quota test
 
-The [CLI](src/vite-server.ts) sets `WORKER_CAGE` for the Vite child process. The [adapter](src/vite.ts) uses it to select the generated entry, configuration path, compatibility flags and temporary storage. It disables remote bindings for that session. When the variable is absent, `workerCage()` returns the original plugin options unchanged. Counters and patched globals live on `globalThis` so they survive a Vite reload in the same isolate.
+The [CLI](src/node/vite-server.ts) sets `WORKER_CAGE` for the Vite child process. The [adapter](src/vite.ts) uses it to select the generated entry, configuration path, compatibility flags and temporary storage. It disables remote bindings for that session. When the variable is absent, `workerCage()` returns the original plugin options unchanged. Counters and patched globals live on `globalThis` so they survive a Vite reload in the same isolate.
 
 Each branch below represents a separate run against the [example Worker](examples/worker/index.ts). The Worker catches a failed write and chooses HTTP 503.
 

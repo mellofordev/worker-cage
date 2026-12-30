@@ -1,10 +1,10 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import { dev } from "../src/dev.ts";
-import { emptySnapshot } from "../src/meter.ts";
-import { type Options, options } from "../src/options.ts";
-import { failures, runTest } from "../src/scenario.ts";
+import { emptySnapshot } from "../src/core/meter.ts";
+import { dev } from "../src/node/dev.ts";
+import { type Options, options } from "../src/node/options.ts";
+import { failures, runTest } from "../src/node/scenario.ts";
 
 function parse<Mode extends Options["mode"]>(mode: Mode, ...args: string[]) {
   return options([mode, ...args]) as Extract<Options, { mode: Mode }>;

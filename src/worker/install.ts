@@ -1,6 +1,6 @@
 import { env as imported } from "cloudflare:workers";
-import { Meter, quotaViolation } from "../meter.ts";
-import type { InstallOptions } from "../resources.ts";
+import { Meter, quotaViolation } from "../core/meter.ts";
+import type { InstallOptions } from "../core/resources.ts";
 import { trackBackground } from "./background.ts";
 import { type Env, meterBindings } from "./bindings.ts";
 import { meterDatabases } from "./d1.ts";

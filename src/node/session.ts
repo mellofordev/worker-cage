@@ -2,9 +2,10 @@ import { existsSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import type { Unstable_Config } from "wrangler";
-import type { Snapshot } from "./meter.ts";
-import type { Settings } from "./plans.ts";
-import { assertSupported, type InstallOptions, resourcesFor } from "./resources.ts";
+import type { Snapshot } from "../core/meter.ts";
+import type { Settings } from "../core/plans.ts";
+import type { InstallOptions } from "../core/resources.ts";
+import { assertSupported, resourcesFor } from "./config.ts";
 import { temporary } from "./server.ts";
 import { runVite } from "./vite-server.ts";
 import { migrate, runWrangler } from "./wrangler.ts";
@@ -30,7 +31,7 @@ class NotInstrumentedError extends Error {
 }
 
 async function writeEntry(directory: string, main: string, token: string, options: InstallOptions) {
-  const runtime = JSON.stringify(join(import.meta.dirname, "runtime/worker"));
+  const runtime = JSON.stringify(join(import.meta.dirname, "../worker/install"));
   const application = JSON.stringify(main);
   const objects = [...new Set(Object.values(options.resources.objects))];
   const script = join(directory, "entry.ts");

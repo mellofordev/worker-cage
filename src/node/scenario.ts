@@ -1,6 +1,6 @@
 import { setTimeout } from "node:timers/promises";
+import type { Snapshot } from "../core/meter.ts";
 import { describeError } from "./errors.ts";
-import type { Snapshot } from "./meter.ts";
 import type { Options } from "./options.ts";
 import type { Session } from "./session.ts";
 

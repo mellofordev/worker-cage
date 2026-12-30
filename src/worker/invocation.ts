@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import type { PlanLimits } from "../limits.ts";
-import type { Meter } from "../meter.ts";
+import type { PlanLimits } from "../core/limits.ts";
+import type { Meter } from "../core/meter.ts";
 
 // Counts operations against limits that apply to a single invocation.
 export class Invocation {

@@ -1,5 +1,5 @@
-import type { Meter } from "../meter.ts";
-import type { Resources } from "../resources.ts";
+import type { Meter } from "../core/meter.ts";
+import type { Resources } from "../core/resources.ts";
 import type { Env } from "./bindings.ts";
 import type { Invocation } from "./invocation.ts";
 

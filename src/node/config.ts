@@ -1,29 +1,7 @@
 import type { Unstable_Config } from "wrangler";
-import { configurationLimits, type PlanLimits, planLimits, variableBytes } from "./limits.ts";
-import type { Plan, Settings } from "./plans.ts";
-
-export interface Consumer {
-  maxRetries: number;
-  deadLetterQueue?: string;
-}
-
-export interface Resources {
-  services: string[];
-  kv: Record<string, string>;
-  r2: Record<string, string>;
-  queues: Record<string, string>;
-  consumers: Record<string, Consumer>;
-  databases: Record<string, string>;
-  objects: Record<string, string>;
-  limits: PlanLimits;
-  warnings: string[];
-}
-
-export interface InstallOptions {
-  settings: Settings;
-  resources: Resources;
-  allowOutbound: boolean;
-}
+import { configurationLimits, type PlanLimits, planLimits, variableBytes } from "../core/limits.ts";
+import type { Plan } from "../core/plans.ts";
+import type { Resources } from "../core/resources.ts";
 
 // Miniflare retries twice by default. Cloudflare documents three.
 const localDefaultRetries = 2;

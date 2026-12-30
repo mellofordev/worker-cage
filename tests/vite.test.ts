@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { join, resolve } from "node:path";
-import { observe } from "../src/observe.ts";
+import { observe } from "../src/node/observe.ts";
 import { workerCage } from "../src/vite.ts";
 import {
   call,

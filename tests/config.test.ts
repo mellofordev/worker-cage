@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { join } from "node:path";
 import { unstable_readConfig } from "wrangler";
-import { planLimits } from "../src/limits.ts";
-import type { Plan } from "../src/plans.ts";
-import { assertSupported, resourcesFor } from "../src/resources.ts";
+import { planLimits } from "../src/core/limits.ts";
+import type { Plan } from "../src/core/plans.ts";
+import { assertSupported, resourcesFor } from "../src/node/config.ts";
 import { temporaryDirectory } from "./helpers.ts";
 
 function resourcesWith(limits: Record<string, number> | undefined, plan: Plan = "paid") {

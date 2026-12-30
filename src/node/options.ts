@@ -1,6 +1,13 @@
 import { parseArgs } from "node:util";
-import { type LimitName, limitNames } from "./limits.ts";
-import { isStorage, type Metric, metrics, prices, type Settings, type Usage } from "./plans.ts";
+import { type LimitName, limitNames } from "../core/limits.ts";
+import {
+  isStorage,
+  type Metric,
+  metrics,
+  prices,
+  type Settings,
+  type Usage,
+} from "../core/plans.ts";
 
 const text = { type: "string" } as const;
 const list = { ...text, multiple: true } as const;

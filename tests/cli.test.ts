@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { cp, mkdtemp, readdir, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { observe } from "../src/observe.ts";
-import { options } from "../src/options.ts";
-import { snapshotTimeoutMs } from "../src/session.ts";
+import { observe } from "../src/node/observe.ts";
+import { options } from "../src/node/options.ts";
+import { snapshotTimeoutMs } from "../src/node/session.ts";
 import { exampleConfig, runCli, servicesConfig, temporaryDirectory, timeout } from "./helpers.ts";
 
 const root = dirname(import.meta.dir);

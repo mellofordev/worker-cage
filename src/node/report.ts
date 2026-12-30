@@ -1,6 +1,6 @@
-import { coverageOf, withCoverage } from "./coverage.ts";
-import { capFor, daily } from "./limits.ts";
-import type { Snapshot } from "./meter.ts";
+import { coverageOf, withCoverage } from "../core/coverage.ts";
+import { capFor, daily } from "../core/limits.ts";
+import type { Snapshot } from "../core/meter.ts";
 import {
   entries,
   estimate,
@@ -12,8 +12,8 @@ import {
   pricingDate,
   type Settings,
   type Usage,
-} from "./plans.ts";
-import { project } from "./projection.ts";
+} from "../core/plans.ts";
+import { project } from "../core/projection.ts";
 
 type Mode = "dev" | "test" | "estimate" | "observe";
 

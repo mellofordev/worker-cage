@@ -1,9 +1,9 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { Settings } from "../src/plans.ts";
-import { drain } from "../src/scenario.ts";
-import { type Session, startWorker } from "../src/session.ts";
+import type { Settings } from "../src/core/plans.ts";
+import { drain } from "../src/node/scenario.ts";
+import { type Session, startWorker } from "../src/node/session.ts";
 
 process.env.WRANGLER_LOG = "error";
 

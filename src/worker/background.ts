@@ -1,4 +1,4 @@
-import type { Meter } from "../meter.ts";
+import type { Meter } from "../core/meter.ts";
 
 const tracked = new WeakSet<object>();
 

@@ -5,7 +5,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mellofordev/worker-cage.git"
+    "url": "git+https://github.com/townsqr/worker-cage.git"
   },
   "keywords": [
     "cloudflare",
